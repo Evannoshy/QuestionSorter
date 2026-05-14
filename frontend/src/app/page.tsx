@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 
-const API = "http://127.0.0.1:8002";
+const API = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8002";
 
 /** Convert the absolute file_path the backend returns into a usable image URL.
  * Backend returns e.g. "uploads/sorted/Quadratic functions/hash_q_1_0.png"
