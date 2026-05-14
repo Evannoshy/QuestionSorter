@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+pytesseract
+Pillow
+opencv-python
+pandas
+transformers
+torch
+pdf2image
+einops
+torchvision
