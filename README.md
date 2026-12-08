@@ -21,7 +21,9 @@ sudo apt-get install tesseract-ocr fonts-dejavu-core
 
 The output contains per-page predictions, precision/recall/F1, OCR word error rate, stage timings, source/input hashes, and example images. A crop counts as correct when its question number matches and its region overlaps the labelled region with IoU at least 0.5. Matching is one-to-one.
 
-These fixtures test OCR and cropping. They do not measure VLM topic accuracy or real exam-paper performance. The classifier and model weights are not loaded by this evaluation. The measured results will be recorded in `docs/evaluation/` after the first CI run.
+The first run matched 8 of 27 labelled questions: 53.3% precision, 29.6% recall, and 38.1% F1. Clean single-column pages worked, but several other layouts failed. [Results, crop images, and failure notes](docs/evaluation/README.md) show what happened.
+
+These fixtures test OCR and cropping. They do not measure VLM topic accuracy or real exam-paper performance. The classifier and model weights are not loaded by this evaluation.
 
 ## Processing
 

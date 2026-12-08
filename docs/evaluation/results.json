@@ -1,0 +1,659 @@
+{
+  "fixture_version": 1,
+  "scope": "OCR and main-question cropping only. No VLM inference, topic accuracy, PDF rendering, or HTTP endpoint latency is measured.",
+  "matching": "Same question label and region IoU >= 0.5; one-to-one greedy matching by descending IoU. Ground truth is the allocated question region, including its surrounding space.",
+  "word_error_rate_definition": "Corpus edit distance after lowercasing and whitespace tokenization, with punctuation retained; no mathematical-equivalence normalization.",
+  "source_commit": "c3c0a2022221b6ab0154f045bc1254b92a24cd3d",
+  "source_sha256": {
+    "ocr_service.py": "084b62e11400add3241eaa5c5ca59d765ec86efbf87b5a8035c895527b6d1112",
+    "segmentation_service.py": "84563264d5ef3d782853445c0acdfb7065373d8160db789ef55e3a975df7f887",
+    "evaluation/fixtures.py": "eb84271e1728eb37a6b9ebf4bd740d43e67feca24d16593d50e8b94a8edb6515",
+    "evaluation/run.py": "89a1a39b27337d5c4be3b3b9769ea765755e73b4013adb82de90449456d53960"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "tesseract": "5.5.0",
+    "font": {
+      "name": "DejaVuSans.ttf",
+      "sha256": "b4c632e3cdf9acc7f28758fb5a323c8524d7fc6660d46904d9b6cbe2809c419c"
+    },
+    "packages": {
+      "numpy": "2.5.5",
+      "opencv-python-headless": "5.1.0.95",
+      "Pillow": "13.0.0",
+      "pytesseract": "0.3.13"
+    }
+  },
+  "summary": {
+    "pages": 10,
+    "synthetic_pages": 9,
+    "existing_fixture_pages": 1,
+    "expected_questions": 27,
+    "predicted_questions": 15,
+    "true_positive": 8,
+    "false_positive": 7,
+    "false_negative": 19,
+    "precision": 0.5333333333333333,
+    "recall": 0.2962962962962963,
+    "f1": 0.38095238095238093,
+    "word_error_rate": 0.2852664576802508,
+    "mean_ocr_ms": 298.5467258000007,
+    "mean_segmentation_ms": 32.729634999998325
+  },
+  "cases": [
+    {
+      "id": "single-column",
+      "description": "Three separated question numbers on a clean page.",
+      "kind": "original synthetic fixture",
+      "input_sha256": "d9b0be639dabc58d0c6bdf4a23b4ca661a75ae5b0a2de1d846bb41a2825c01d0",
+      "expected": [
+        {
+          "label": "1",
+          "bbox": [
+            20,
+            120,
+            1600,
+            710
+          ]
+        },
+        {
+          "label": "2",
+          "bbox": [
+            20,
+            710,
+            1600,
+            1300
+          ]
+        },
+        {
+          "label": "3",
+          "bbox": [
+            20,
+            1300,
+            1600,
+            2100
+          ]
+        }
+      ],
+      "predicted": [
+        {
+          "label": "1",
+          "bbox": [
+            0,
+            114,
+            1600,
+            758
+          ],
+          "extracted_text": "1. Find the roots of the quadratic equation x*2 -5x +6 =0."
+        },
+        {
+          "label": "2",
+          "bbox": [
+            0,
+            703,
+            1600,
+            1348
+          ],
+          "extracted_text": "2. Differentiate y = 3x*2 + 2x with respect to x."
+        },
+        {
+          "label": "3",
+          "bbox": [
+            0,
+            1293,
+            1600,
+            2100
+          ],
+          "extracted_text": "3. Find the gradient of the line joining (2, 3) and (6, 11)."
+        }
+      ],
+      "ocr_text": "1. Find the roots of the quadratic equation x*2 -5x +6 =0. 2. Differentiate y = 3x*2 + 2x with respect to x. 3. Find the gradient of the line joining (2, 3) and (6, 11).",
+      "ocr_ms": 339.9741620000043,
+      "segmentation_ms": 42.85735499999532,
+      "word_errors": 8,
+      "reference_words": 39,
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "matches": [
+        {
+          "label": "3",
+          "iou": 0.9789343246592317
+        },
+        {
+          "label": "1",
+          "iou": 0.9046972049689441
+        },
+        {
+          "label": "2",
+          "iou": 0.9032945736434108
+        }
+      ]
+    },
+    {
+      "id": "five-questions",
+      "description": "Five shorter questions with less vertical space.",
+      "kind": "original synthetic fixture",
+      "input_sha256": "09ad86e64f89dc7e8c636053f9330dbbc522cd6d84f1a909f10d347f62525972",
+      "expected": [
+        {
+          "label": "1",
+          "bbox": [
+            20,
+            80,
+            1600,
+            450
+          ]
+        },
+        {
+          "label": "2",
+          "bbox": [
+            20,
+            450,
+            1600,
+            820
+          ]
+        },
+        {
+          "label": "3",
+          "bbox": [
+            20,
+            820,
+            1600,
+            1190
+          ]
+        },
+        {
+          "label": "4",
+          "bbox": [
+            20,
+            1190,
+            1600,
+            1560
+          ]
+        },
+        {
+          "label": "5",
+          "bbox": [
+            20,
+            1560,
+            1600,
+            2100
+          ]
+        }
+      ],
+      "predicted": [],
+      "ocr_text": "Find the roots of the quadratic equation x*2 -5x +6=0. Differentiate y = 3x*2 + 2x with respect to x. Find the gradient of the line joining (2, 3) and (6, 11). Simplify the expression sqrt(12) + sqrt(27). Find the coefficient of x*2 in the expansion of (1 + x)*5",
+      "ocr_ms": 388.1150090000034,
+      "segmentation_ms": 27.818412999998543,
+      "word_errors": 15,
+      "reference_words": 59,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 5,
+      "matches": []
+    },
+    {
+      "id": "attached-numbers",
+      "description": "No space between the question number and its text.",
+      "kind": "original synthetic fixture",
+      "input_sha256": "2c7f83052f576c9b5b4545a3f7066992a33aaa3bdc2ed16b351156e4082d881d",
+      "expected": [
+        {
+          "label": "1",
+          "bbox": [
+            20,
+            120,
+            1600,
+            710
+          ]
+        },
+        {
+          "label": "2",
+          "bbox": [
+            20,
+            710,
+            1600,
+            1300
+          ]
+        },
+        {
+          "label": "3",
+          "bbox": [
+            20,
+            1300,
+            1600,
+            2100
+          ]
+        }
+      ],
+      "predicted": [],
+      "ocr_text": "1.Find the roots of the quadratic equation x*2 -5x +6 =0. 2.Differentiate y = 3x*2 + 2x with respect to x. 3.Find the gradient of the line joining (2, 3) and (6, 11).",
+      "ocr_ms": 321.5357340000011,
+      "segmentation_ms": 26.545001999998874,
+      "word_errors": 8,
+      "reference_words": 36,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 3,
+      "matches": []
+    },
+    {
+      "id": "blurred",
+      "description": "The same clean page after a two-pixel Gaussian blur.",
+      "kind": "original synthetic fixture",
+      "input_sha256": "2fded8f116490d97f7f152c97427988501fe47d797b6be2e91a39102c3af39ff",
+      "expected": [
+        {
+          "label": "1",
+          "bbox": [
+            20,
+            120,
+            1600,
+            710
+          ]
+        },
+        {
+          "label": "2",
+          "bbox": [
+            20,
+            710,
+            1600,
+            1300
+          ]
+        },
+        {
+          "label": "3",
+          "bbox": [
+            20,
+            1300,
+            1600,
+            2100
+          ]
+        }
+      ],
+      "predicted": [
+        {
+          "label": "1",
+          "bbox": [
+            0,
+            113,
+            1600,
+            757
+          ],
+          "extracted_text": "1. Find the roots of the quadratic equation x*2 - 5x +6 =0."
+        },
+        {
+          "label": "2",
+          "bbox": [
+            0,
+            702,
+            1600,
+            1347
+          ],
+          "extracted_text": "2. Differentiate y = 3x*2 + 2x with respect to x."
+        },
+        {
+          "label": "3",
+          "bbox": [
+            0,
+            1292,
+            1600,
+            2100
+          ],
+          "extracted_text": "3. Find the gradient of the line joining (2, 3) and (6, 11)."
+        }
+      ],
+      "ocr_text": "1. Find the roots of the quadratic equation x*2 - 5x +6 =0. 2. Differentiate y = 3x*2 + 2x with respect to x. 3. Find the gradient of the line joining (2, 3) and (6, 11).",
+      "ocr_ms": 335.0825699999973,
+      "segmentation_ms": 44.034637000002874,
+      "word_errors": 6,
+      "reference_words": 39,
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "matches": [
+        {
+          "label": "3",
+          "iou": 0.9777227722772277
+        },
+        {
+          "label": "1",
+          "iou": 0.9046972049689441
+        },
+        {
+          "label": "2",
+          "iou": 0.9032945736434108
+        }
+      ]
+    },
+    {
+      "id": "subparts",
+      "description": "Lettered subparts under two main questions.",
+      "kind": "original synthetic fixture",
+      "input_sha256": "eae6e418919594c4438a7e90563c6b86ea38f590de4a48be20360afba1dc271d",
+      "expected": [
+        {
+          "label": "1",
+          "bbox": [
+            20,
+            120,
+            1600,
+            1010
+          ]
+        },
+        {
+          "label": "2",
+          "bbox": [
+            20,
+            1010,
+            1600,
+            2100
+          ]
+        }
+      ],
+      "predicted": [
+        {
+          "label": "1",
+          "bbox": [
+            0,
+            114,
+            1600,
+            1058
+          ],
+          "extracted_text": "1. Find the roots of x*2-5x +6=0. (a) Show your working. (b) Check both solutions."
+        },
+        {
+          "label": "2",
+          "bbox": [
+            0,
+            1003,
+            1600,
+            2100
+          ],
+          "extracted_text": "2. Differentiate y = x*3. (a) Find the stationary points"
+        }
+      ],
+      "ocr_text": "1. Find the roots of x*2-5x +6=0. (a) Show your working. (b) Check both solutions. 2. Differentiate y = x*3. (a) Find the stationary points",
+      "ocr_ms": 313.065868999999,
+      "segmentation_ms": 41.63438099999439,
+      "word_errors": 9,
+      "reference_words": 30,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 0,
+      "matches": [
+        {
+          "label": "2",
+          "iou": 0.9811987237921604
+        },
+        {
+          "label": "1",
+          "iou": 0.9310116525423728
+        }
+      ]
+    },
+    {
+      "id": "numbered-working",
+      "description": "Numbered working steps inside one question; they are not new questions.",
+      "kind": "original synthetic fixture",
+      "input_sha256": "08b31f2776875fa11a9d55ef0310dc0483cce84d029497fa6742468caca69ac0",
+      "expected": [
+        {
+          "label": "1",
+          "bbox": [
+            20,
+            120,
+            1600,
+            2100
+          ]
+        }
+      ],
+      "predicted": [
+        {
+          "label": "1",
+          "bbox": [
+            0,
+            114,
+            1600,
+            408
+          ],
+          "extracted_text": "1. Solve the equation x + 3 = 7."
+        },
+        {
+          "label": "2",
+          "bbox": [
+            0,
+            353,
+            1600,
+            708
+          ],
+          "extracted_text": "2) First subtract three from both sides."
+        },
+        {
+          "label": "3",
+          "bbox": [
+            0,
+            653,
+            1600,
+            2100
+          ],
+          "extracted_text": "3) Write down the value of x."
+        }
+      ],
+      "ocr_text": "1. Solve the equation x + 3 = 7. 2) First subtract three from both sides. 3) Write down the value of x.",
+      "ocr_ms": 286.8410350000019,
+      "segmentation_ms": 46.124855999998715,
+      "word_errors": 0,
+      "reference_words": 23,
+      "true_positive": 0,
+      "false_positive": 3,
+      "false_negative": 1,
+      "matches": []
+    },
+    {
+      "id": "continued-question",
+      "description": "A continuation page with no repeated main-question number.",
+      "kind": "original synthetic fixture",
+      "input_sha256": "80e0c40a0d538a33ec2a040040c20bc10d235bbab3c08341c2ad200df2d111e9",
+      "expected": [
+        {
+          "label": "4",
+          "bbox": [
+            20,
+            120,
+            1600,
+            2100
+          ]
+        }
+      ],
+      "predicted": [],
+      "ocr_text": "(continued) Hence find the area under the curve between x = 1 and x = 3B.",
+      "ocr_ms": 274.4767029999977,
+      "segmentation_ms": 26.461203000003763,
+      "word_errors": 1,
+      "reference_words": 16,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1,
+      "matches": []
+    },
+    {
+      "id": "two-columns",
+      "description": "Six questions across two columns.",
+      "kind": "original synthetic fixture",
+      "input_sha256": "826014f21c05a9c259076e963b59b0859febe41f61c471c41c09242c3863d1b1",
+      "expected": [
+        {
+          "label": "1",
+          "bbox": [
+            20,
+            120,
+            800,
+            710
+          ]
+        },
+        {
+          "label": "2",
+          "bbox": [
+            20,
+            710,
+            800,
+            1300
+          ]
+        },
+        {
+          "label": "3",
+          "bbox": [
+            20,
+            1300,
+            800,
+            2100
+          ]
+        },
+        {
+          "label": "4",
+          "bbox": [
+            820,
+            120,
+            1600,
+            710
+          ]
+        },
+        {
+          "label": "5",
+          "bbox": [
+            820,
+            710,
+            1600,
+            1300
+          ]
+        },
+        {
+          "label": "6",
+          "bbox": [
+            820,
+            1300,
+            1600,
+            2100
+          ]
+        }
+      ],
+      "predicted": [
+        {
+          "label": "1",
+          "bbox": [
+            0,
+            114,
+            1600,
+            758
+          ],
+          "extracted_text": "1. Solvex +3 =/7. 4. Solvex+3=/7."
+        },
+        {
+          "label": "2",
+          "bbox": [
+            0,
+            703,
+            1600,
+            1348
+          ],
+          "extracted_text": "2. Differentiate y = x*2. 5. Differentiate y = x*2."
+        },
+        {
+          "label": "3",
+          "bbox": [
+            0,
+            1293,
+            1600,
+            2100
+          ],
+          "extracted_text": "3. Find the gradient. 6. Find the gradient."
+        }
+      ],
+      "ocr_text": "1. Solvex +3 =/7. 4. Solvex+3=/7. 2. Differentiate y = x*2. 5. Differentiate y = x*2. 3. Find the gradient. 6. Find the gradient.",
+      "ocr_ms": 311.294445999998,
+      "segmentation_ms": 40.998138999995604,
+      "word_errors": 22,
+      "reference_words": 32,
+      "true_positive": 0,
+      "false_positive": 3,
+      "false_negative": 6,
+      "matches": []
+    },
+    {
+      "id": "formula-sheet",
+      "description": "A negative page containing formulas without questions.",
+      "kind": "original synthetic fixture",
+      "input_sha256": "5e46b61694e4914a29d887db4b054bd1181d0eb2f09ab329e083cedaa074ae35",
+      "expected": [],
+      "predicted": [],
+      "ocr_text": "Formula sheet Area of a circle = pi r*2 Distance = speed times time",
+      "ocr_ms": 277.1870469999982,
+      "segmentation_ms": 27.509307999999066,
+      "word_errors": 1,
+      "reference_words": 14,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "matches": []
+    },
+    {
+      "id": "existing-test-image",
+      "description": "The small test_exam.jpg already committed in the repository.",
+      "kind": "existing repository fixture",
+      "input_sha256": "07a8255ae7d41820859cd720a8151ce2f0ddf61b54d66678f0f77a4fdc08c982",
+      "expected": [
+        {
+          "label": "1",
+          "bbox": [
+            0,
+            60,
+            800,
+            260
+          ]
+        },
+        {
+          "label": "2",
+          "bbox": [
+            0,
+            260,
+            800,
+            460
+          ]
+        },
+        {
+          "label": "3",
+          "bbox": [
+            0,
+            460,
+            800,
+            1000
+          ]
+        }
+      ],
+      "predicted": [
+        {
+          "label": "23",
+          "bbox": [
+            0,
+            447,
+            800,
+            1000
+          ],
+          "extracted_text": "23. Balance the following chemical equation: H2 + 02-> 20"
+        }
+      ],
+      "ocr_text": "4.Calculate the integralofx*2from0 to 2.Whatis he velocityofan objectatter5 seconds? 23. Balance the following chemical equation: H2 + 02-> 20",
+      "ocr_ms": 137.89468300000607,
+      "segmentation_ms": 3.313055999996095,
+      "word_errors": 21,
+      "reference_words": 31,
+      "true_positive": 0,
+      "false_positive": 1,
+      "false_negative": 3,
+      "matches": []
+    }
+  ]
+}
