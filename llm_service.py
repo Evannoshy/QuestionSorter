@@ -1,5 +1,5 @@
 """
-llm_service.py — High-accuracy local Vision-Language Model classifier
+llm_service.py - Local vision-language model classifier
 
 Strategy:
 1. Gate: VLM confirms it's a math question (yes/no)
@@ -8,7 +8,7 @@ Strategy:
 4. Combine scores: weighted vote between OCR keywords + VLM description
 5. Fallback: VLM direct topic probe if tie
 
-Speed is intentionally sacrificed for accuracy.
+Accuracy and runtime need to be measured on a labelled classification set.
 """
 
 import torch
@@ -152,7 +152,7 @@ def _ask_vlm(enc, question: str) -> str:
 
 def classify_question_topic(image_path: str, ocr_text: str = "") -> dict:
     """
-    High-accuracy multi-strategy classification pipeline:
+    Topic classification pipeline:
 
     1. VLM gate — confirm it's a math question
     2. OCR text keyword scoring (40% weight)

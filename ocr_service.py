@@ -24,18 +24,17 @@ def extract_text_and_boxes(image_path: str) -> list:
     Extracts text and bounding boxes from an image using Tesseract OCR.
     Returns a list of dicts: {text, left, top, width, height, confidence}
     """
-    # PSM 11 = sparse text (no specific order) — highest confidence on exam pages per benchmarks
-    # OEM 1 = LSTM neural net only (most accurate)
+    # Sparse-text layout with the LSTM OCR engine. See docs/evaluation for results.
     config = '--psm 11 --oem 1'
 
-    pil_image = Image.open(image_path)
-    data = pytesseract.image_to_data(pil_image, output_type=pytesseract.Output.DICT, config=config)
+    with Image.open(image_path) as pil_image:
+        data = pytesseract.image_to_data(pil_image, output_type=pytesseract.Output.DICT, config=config)
 
     results = []
     n_boxes = len(data['level'])
     for i in range(n_boxes):
         text = data['text'][i].strip()
-        conf = int(data['conf'][i])
+        conf = float(data['conf'][i])
         # Filter empty strings AND low-confidence blobs (conf=-1 means not recognized)
         if text and conf != -1:
             results.append({

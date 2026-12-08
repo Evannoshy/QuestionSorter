@@ -1,0 +1,5 @@
+# OCR/segmentation tests and evaluation only; no transformer model download.
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+Pillow==13.0.0
+pytesseract==0.3.13

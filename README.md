@@ -1,28 +1,40 @@
-# QuestionSorter — Exam Scanner AI
+# QuestionSorter
 
-An OCR + Vision-Language document intelligence pipeline built with **FastAPI**, **OpenCV**, **Tesseract OCR**, and **PyTorch / Hugging Face Transformers (`vikhyatk/moondream2`)** to segment and classify SEAB O-Level Additional Mathematics (Syllabus 4049) exam papers by topic.
+A prototype for finding questions in exam-page images and sorting the resulting crops by topic. It uses Tesseract for OCR, layout rules for cropping, and a local Moondream2 model for classification.
 
-## Pipeline Architecture
+## Evaluation
 
-1. **PDF / Image Ingestion (`POST /upload`)**: Validates file extension (`.pdf`, `.png`, `.jpg`, `.jpeg`) and 50 MB size limit; stores files under content-hashed names to prevent path traversal.
-2. **Preprocessing & OCR (`ocr_service.py`)**: Converts PDF pages (`400 DPI` via `pdf2image`), applies OpenCV adaptive Gaussian thresholding, and extracts word-level bounding boxes with Tesseract (`--psm 11 --oem 1`).
-3. **Question Segmentation (`segmentation_service.py`)**: Groups OCR tokens into horizontal lines, detects main question markers in the left margin, and crops individual questions while skipping low-confidence non-question pages.
-4. **Two-Stage VLM + Keyword Classification (`llm_service.py`)**: Combines a `moondream2` Vision-Language gate and description pass with syllabus keyword scoring across all 10 Syllabus 4049 topics, saving sorted crops under `uploads/sorted/{topic}/`.
+The repository now has a small labelled OCR/segmentation evaluation: nine original synthetic page layouts and the existing `test_exam.jpg`. It includes ordinary single-column pages, attached question numbers, subparts, two columns, a continuation page, blur, and a formula-sheet negative case.
 
-## Tech Stack
+Run it with:
 
-- **Backend:** Python, FastAPI, Uvicorn, Docker
-- **Computer Vision & OCR:** OpenCV, Pillow, Tesseract (`pytesseract`), `pdf2image`
-- **ML / VLM:** PyTorch, Hugging Face `transformers` (`vikhyatk/moondream2`)
-- **Frontend:** TypeScript (`frontend/`)
+```bash
+python -m pip install -r requirements-eval.txt
+python -m evaluation.run --output evaluation/output
+```
 
-## Endpoints
+Tesseract and either DejaVu Sans or Arial must be installed. On Ubuntu:
 
-- `GET /health` — Service health & version (`2.1.0`)
-- `POST /upload` — Upload an exam PDF or image
-- `POST /process/{filename}` — Run OCR, segmentation, and syllabus topic sorting
+```bash
+sudo apt-get install tesseract-ocr fonts-dejavu-core
+```
 
-## Run Locally or via Docker
+The output contains per-page predictions, precision/recall/F1, OCR word error rate, stage timings, source/input hashes, and example images. A crop counts as correct when its question number matches and its region overlaps the labelled region with IoU at least 0.5. Matching is one-to-one.
+
+These fixtures test OCR and cropping. They do not measure VLM topic accuracy or real exam-paper performance. The classifier and model weights are not loaded by this evaluation. The measured results will be recorded in `docs/evaluation/` after the first CI run.
+
+## Processing
+
+1. `POST /upload` accepts PDF or image files up to 50 MB and gives them content-hashed filenames.
+2. PDFs are rendered at 400 DPI. `ocr_service.py` extracts words and bounding boxes with Tesseract's sparse-text mode.
+3. `segmentation_service.py` looks for main question numbers near the left margin and crops from one question to the next.
+4. `llm_service.py` combines a VLM gate, content description, direct topic prediction, and keyword scores across the ten syllabus topics.
+
+There is an adaptive-threshold helper in `ocr_service.py`, but the current OCR call uses the original image. The cropping rules assume a mainly single-column layout and rely on repeated question markers.
+
+## Run the app
+
+The full app needs Python, Tesseract, Poppler for PDF rendering, and the local model dependencies:
 
 ```bash
 python -m venv .venv
@@ -31,9 +43,22 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-Or build with the included `Dockerfile`:
+On Windows, activate with `.\.venv\Scripts\Activate.ps1` instead. Starting the app loads the model weights; that can require a download and substantial memory. Component tests do not need those weights.
+
+Or use Docker:
 
 ```bash
 docker build -t questionsorter .
 docker run -p 8000:8000 questionsorter
 ```
+
+`GET /health` reports the service version. Upload first, then call `POST /process/{filename}` with the returned filename. The frontend is in `frontend/`.
+
+## Tests and CI
+
+```bash
+python -m pip install -r requirements-eval.txt
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs these component tests and the measured fixture evaluation on Ubuntu. Metrics, rendered inputs, and returned crops are saved as a run artifact. The checks cover crop coordinates, ignored page numbers/subparts, empty inputs, decimal confidence, scoring errors, and a real Tesseract smoke test. The Tesseract test skips locally if its executable is unavailable.

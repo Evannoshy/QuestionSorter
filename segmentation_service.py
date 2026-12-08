@@ -134,6 +134,7 @@ def segment_and_crop(image_path: str, ocr_results: list, output_dir: str) -> lis
             'label': marker['label'],
             'file_path': out_path,
             'extracted_text': ' '.join(text_parts),
+            'bbox': [0, y_top, width, y_bot],
         })
 
     return crops
